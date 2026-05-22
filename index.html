@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2a22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oral History OS">
+<title>Oral History OS</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<header class="hero">
+  <div>
+    <p class="eyebrow">Narrative Constellation</p>
+    <h1>Oral History OS</h1>
+    <p class="subtitle">Capture family stories, segment them into story nodes, and preserve the patterns before they disappear.</p>
+  </div>
+  <button id="themeBtn" class="icon-btn">◐</button>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="capture">Capture</button>
+  <button class="tab" data-tab="nodes">Story Nodes</button>
+  <button class="tab" data-tab="constellation">Constellation</button>
+  <button class="tab" data-tab="data">Data</button>
+</nav>
+
+<main>
+<section id="capture" class="panel active">
+  <div class="metrics">
+    <div class="metric card"><span id="recordingCount">0</span><small>Recordings</small></div>
+    <div class="metric card"><span id="nodeCount">0</span><small>Story Nodes</small></div>
+    <div class="metric card"><span id="themeCount">0</span><small>Themes</small></div>
+  </div>
+
+  <div class="card">
+    <h2>Quick Capture</h2>
+    <p class="muted">Save the raw artifact first. The recording itself is the source of truth.</p>
+    <div class="stack">
+      <input id="recordingTitle" placeholder="Recording title">
+      <input id="person" placeholder="Person / storyteller">
+      <input id="location" placeholder="Place">
+      <div class="two">
+        <div><label for="recordingDate">Date</label><input id="recordingDate" class="date-input" type="date"></div>
+        <div><label for="recordingTime">Time</label><input id="recordingTime" class="time-input" type="time"></div>
+      </div>
+      <label for="audioFile" class="file-box"><strong>Attach audio file</strong><span id="audioFileLabel">Optional — preserve original separately</span></label>
+      <input id="audioFile" type="file" accept="audio/*,video/*" hidden>
+      <textarea id="context" placeholder="Context: why this conversation mattered"></textarea>
+      <textarea id="transcript" placeholder="Paste transcript or rough notes"></textarea>
+      <button id="saveRecordingBtn" class="primary">Save Recording</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Create Story Node</h2>
+    <p class="muted">Turn a long conversation into one retrievable story unit.</p>
+    <div class="stack">
+      <select id="nodeRecording"></select>
+      <input id="nodeTitle" placeholder="Story node title">
+      <input id="era" placeholder="Era / timeframe">
+      <textarea id="summary" placeholder="What happened in this story?"></textarea>
+      <textarea id="insight" placeholder="Why it mattered / cultural insight / worldview signal"></textarea>
+      <input id="themes" placeholder="Themes, comma separated">
+      <input id="archetypes" placeholder="Archetypes, comma separated">
+      <button id="saveNodeBtn" class="primary">Save Story Node</button>
+    </div>
+  </div>
+
+  <div class="card"><h2>Recent Recordings</h2><div id="recentRecordings" class="list"></div></div>
+</section>
+
+<section id="nodes" class="panel">
+  <div class="card sticky-card"><div class="row"><h2>Story Nodes</h2><input id="search" class="search" placeholder="Search"></div></div>
+  <div id="nodeList" class="list"></div>
+</section>
+
+<section id="constellation" class="panel">
+  <div class="card"><h2>Constellation View</h2><p class="muted">Patterns across people, places, themes, eras, and archetypes.</p></div>
+  <div class="card"><h2>Top Themes</h2><div id="themesList" class="chip-list"></div></div>
+  <div class="card"><h2>Top Archetypes</h2><div id="archetypeList" class="chip-list"></div></div>
+  <div class="card"><h2>People</h2><div id="peopleList" class="chip-list"></div></div>
+  <div class="card"><h2>Preservation Principle</h2><blockquote>Do not overly sanitize the voice. Cadence, tangents, repetition, humor, and unfinished thoughts are part of the artifact.</blockquote></div>
+</section>
+
+<section id="data" class="panel">
+  <div class="card">
+    <h2>Import / Export</h2>
+    <p class="muted">Data saves locally on this device. Export often. Audio files are referenced by name only.</p>
+    <div class="button-grid">
+      <button id="exportBtn" class="primary">Export JSON</button>
+      <label for="importFile" class="ghost file-label">Import JSON</label>
+      <input id="importFile" type="file" accept="application/json" hidden>
+      <button id="copyBtn" class="ghost">Copy Summary</button>
+      <button id="resetBtn" class="danger">Reset</button>
+    </div>
+  </div>
+  <div class="card"><h2>V1 Purpose</h2><p class="muted">A family-unit preservation tool for oral history, lineage, adoption, and missing-mirroring context.</p></div>
+</section>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
